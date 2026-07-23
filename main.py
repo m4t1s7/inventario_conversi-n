@@ -12,11 +12,8 @@ with tab1:
             precio_producto = st.number_input("Ingrese el precio del producto en pesos colombianos", min_value=0.0, step=1000.0)
             stock_producto = st.number_input("Ingrese la cantidad de stock del producto", min_value=0, step=1)
         st.write("ésta es la parte de la conversión")
+        cantidad_producto = st.number_input("Ingrese la cantidad del producto que deseas convertir", min_value=0, step=1)
         unidad_medida_producto = st.selectbox("Selecciona la unidad de medida del producto", ["Ml", "Oz"])
         unidad_medida_deseada = st.selectbox("Selecciona la unidad de medida deseada", ["Ml", "Oz"])
 
         enviado = st.form_submit_button("Convertir y guardar producto")
-
-if enviado:
-    if unidad_medida_producto == "Ml":
-        st.write("si")

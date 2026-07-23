@@ -1,0 +1,22 @@
+import streamlit as st
+
+tab1, tab2 = st.tabs(["Ingreso de productos", "Productos ingresados"])
+
+with tab1:
+    with st.form("product_form"):
+        col1, col2 = st.columns(2)
+        with col1:
+            nombre_producto = st.text_input("Ingrese el nombre del producto")
+            código_producto = st.text_input("Ingrese el código del producto")
+        with col2:
+            precio_producto = st.number_input("Ingrese el precio del producto en pesos colombianos", min_value=0.0, step=1000.0)
+            stock_producto = st.number_input("Ingrese la cantidad de stock del producto", min_value=0, step=1)
+        st.write("ésta es la parte de la conversión")
+        unidad_medida_producto = st.selectbox("Selecciona la unidad de medida del producto", ["Ml", "Oz"])
+        unidad_medida_deseada = st.selectbox("Selecciona la unidad de medida deseada", ["Ml", "Oz"])
+
+        enviado = st.form_submit_button("Convertir y guardar producto")
+
+if enviado:
+    if unidad_medida_producto == "Ml":
+        st.write("si")

@@ -1,4 +1,5 @@
 import streamlit as st
+import funciones
 
 tab1, tab2 = st.tabs(["Ingreso de productos", "Productos ingresados"])
 
@@ -17,3 +18,7 @@ with tab1:
         unidad_medida_deseada = st.selectbox("Selecciona la unidad de medida deseada", ["Ml", "Oz"])
 
         enviado = st.form_submit_button("Convertir y guardar producto")
+
+    if enviado:
+        cantidad_convertida, unidad_deseada = funciones.convertir(cantidad_producto, unidad_medida_producto, unidad_medida_deseada)
+        st.write(f"Cantidad convertida: {cantidad_convertida} {unidad_deseada}")

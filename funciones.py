@@ -21,15 +21,20 @@ def convertir(cantidad, unidad_origen, unidad_deseada):
     except pint.errors.DimensionalityError:
         return "Error: No se puede convertir entre estas unidades.", ""
 
-def crear_producto(nombre, codigo, precio, stock, cantidad, unidad_medida):
-    producto = {
-        "nombre": nombre,
-        "codigo": codigo,
-        "precio": precio,
-        "stock": stock,
-        "cantidad": cantidad,
-        "unidad_medida": unidad_medida
-    }
-    return producto
-
-    
+class producto:
+    def __init__(self, nombre, codigo, precio, stock, cantidad, unidad_medida):
+        self.nombre = nombre
+        self.codigo = codigo
+        self.precio = precio
+        self.stock = stock
+        self.cantidad = cantidad
+        self.unidad_medida = unidad_medida
+    def to_dict(self):
+        return {
+            "nombre": self.nombre,
+            "codigo": self.codigo,
+            "precio": self.precio,
+            "stock": self.stock,
+            "cantidad": self.cantidad,
+            "unidad_medida": self.unidad_medida
+        }

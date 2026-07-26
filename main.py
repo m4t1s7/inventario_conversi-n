@@ -1,6 +1,5 @@
-import time
-
 import streamlit as st
+import pandas as pd
 import funciones
 
 tab1, tab2 = st.tabs(["Ingreso de productos", "Productos ingresados"])
@@ -30,10 +29,12 @@ with tab1:
                 st.toast("Error: No se puede convertir entre estas unidades.", icon="⚠️")
             else:
                 st.toast("¡Tu producto ha sido creado con éxito! puedes mirarlo en **Productos ingresados**", icon="✅")
-                producto = funciones.crear_producto(nombre_producto, código_producto, precio_producto, stock_producto, cantidad_convertida, unidad_deseada)
-                st.session_state["productos"].append(producto)
+                producto = funciones.producto(nombre_producto, código_producto, precio_producto, stock_producto, cantidad_convertida, unidad_deseada)
+                st.session_state["productos"].append(producto.to_dict())
         else:
             st.toast("Por favor, completa todos los campos antes de enviar el formulario.", icon="⚠️")
 
 with tab2:
-    st.write(st.session_state["productos"])
+    if st.session_state["productos"]:
+        df_productos = pd.DataFrame(st.session_state["productos"])
+        st.dataframe(df_productos)

@@ -38,3 +38,10 @@ class producto:
             "cantidad": self.cantidad,
             "unidad_medida": self.unidad_medida
         }
+
+def borrar(lista, producto):
+    for p in lista:
+        if p == producto:
+            lista.remove(p)
+
+    return lista

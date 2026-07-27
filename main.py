@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import funciones
+from io import BytesIO
 
 tab1, tab2 = st.tabs(["Ingreso de productos", "Productos ingresados"])
 
@@ -37,4 +38,52 @@ with tab1:
 with tab2:
     if st.session_state["productos"]:
         df_productos = pd.DataFrame(st.session_state["productos"])
-        st.dataframe(df_productos)
+        st.dataframe(df_productos, 
+                     column_config={"unidad_medida": st.column_config.TextColumn("Unidad de Medida"),
+                                     "cantidad": st.column_config.NumberColumn("Precio", format="%.2f")},
+                     hide_index=True)
+        bor, guar = st.columns(2)
+
+        with bor:
+            st.subheader("Eliminar producto 🗑️")
+            elección = st.selectbox("**selecciona un producto para eliminarlo**🗑️", options=st.session_state["productos"], format_func=lambda x: f"{x['nombre']} - {x['codigo']}")
+
+            izq1, cent1, der1 = st.columns([1,2,1])
+            with cent1:
+                if st.button("Eliminar producto", type="primary"):
+                    st.session_state["productos"].remove(elección)
+                    st.rerun()
+
+
+        with guar:
+            st.subheader("Descargar inventario 💾")
+            nombre_excel = st.text_input("**Ingresa el nombre que desees al Excel**")
+            excel_memoria = BytesIO()
+            with pd.ExcelWriter(excel_memoria, engine="openpyxl") as writer:
+                df_productos.to_excel(writer, index=False, sheet_name="inventario")
+            izq2, cent2, der2 = st.columns([1,2,1])
+
+            with cent2:
+                st.download_button(
+                    label="Guardar inventario",
+                    data=excel_memoria.getvalue(),
+                    file_name=f"{nombre_excel}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                )
+
+            st.html("""
+                <style>
+                    /* Pintamos el botón de descarga con fondo verde */
+                    div.stDownloadButton > button {
+                        background-color: #2e7d32 !important; /* Un verde oscuro estilo Excel */
+                        color: white !important;              /* Texto en blanco */
+                        border: 1px solid #2e7d32 !important; /* Borde verde */
+                    }
+                    /* Efecto visual cuando pones el mouse encima */
+                    div.stDownloadButton > button:hover {
+                        background-color: #1b5e20 !important; /* Verde un poco más oscuro */
+                        color: white !important;
+                        border: 1px solid #1b5e20 !important;
+                    }
+                </style>
+            """)

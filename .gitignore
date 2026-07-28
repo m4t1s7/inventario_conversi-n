@@ -1,0 +1,12 @@
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Configuración local de VS Code y Streamlit
+.vscode/
+.streamlit/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
